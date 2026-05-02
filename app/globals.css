@@ -1,0 +1,656 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ============================================
+   Theme Variables
+   ============================================ */
+
+:root {
+  /* Surface backgrounds */
+  --bg-primary: #f6f8fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #fcfcfc;
+  --bg-card: #ffffff;
+  --bg-header: #ffffff;
+  --bg-hover: #ebf0f4;
+  --bg-user-bubble: #e8edf2;
+
+  /* Text colors */
+  --text-primary: #24292f;
+  --text-secondary: #57606a;
+  --text-muted: #8c959f;
+  --text-heading: #1f2328;
+  --text-link: #0969da;
+
+  /* Border colors */
+  --border-default: #d0d7de;
+  --border-light: #afb8c1;
+
+  /* Accent — Emerald */
+  --emerald-bg: #ecfdf5;
+  --emerald-border: #d1fae5;
+  --emerald-text: #047857;
+  --emerald-dot: #10b981;
+
+  /* Accent — Green */
+  --green-default: #2da44e;
+  --green-hover: #2c974b;
+  --green-text: #1a7f37;
+
+  /* Accent — Blue */
+  --blue-default: #0969da;
+  --blue-hover: #0860ca;
+
+  /* Danger */
+  --danger-bg: #cf222e;
+  --danger-hover: #a40e26;
+
+  /* Code */
+  --code-bg: #f6f8fa;
+  --code-border: #d0d7de;
+  --code-header-bg: #f6f8fa;
+  --code-body-bg: #ffffff;
+
+  /* Prose */
+  --prose-heading: #1f2328;
+  --prose-link: #0969da;
+  --prose-border: #d0d7de;
+  --prose-table-bg: #f6f8fa;
+  --prose-blockquote-text: #57606a;
+  --prose-marker: #57606a;
+
+  /* Highlight.js - Light */
+  --hljs-color: #24292f;
+  --hljs-keyword: #cf222e;
+  --hljs-title: #8250df;
+  --hljs-attr: #0550ae;
+  --hljs-string: #0a3069;
+  --hljs-built: #953800;
+  --hljs-comment: #6e7781;
+  --hljs-name: #116329;
+  --hljs-subst: #24292f;
+  --hljs-section: #0550ae;
+  --hljs-bullet: #953800;
+  --hljs-emphasis: #24292f;
+  --hljs-strong: #24292f;
+  --hljs-addition-bg: #dafbe1;
+  --hljs-deletion-bg: #ffebe9;
+}
+
+:root.dark {
+  /* Surface backgrounds */
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #0d1117;
+  --bg-card: #161b22;
+  --bg-header: #161b22;
+  --bg-hover: #1c2128;
+  --bg-user-bubble: #1c2128;
+
+  /* Text colors */
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --text-heading: #e6edf3;
+  --text-link: #58a6ff;
+
+  /* Border colors */
+  --border-default: #30363d;
+  --border-light: #21262d;
+
+  /* Accent — Emerald */
+  --emerald-bg: rgba(52, 211, 153, 0.1);
+  --emerald-border: rgba(52, 211, 153, 0.2);
+  --emerald-text: #34d399;
+  --emerald-dot: #34d399;
+
+  /* Accent — Green */
+  --green-default: #3fb950;
+  --green-hover: #2ea043;
+  --green-text: #3fb950;
+
+  /* Accent — Blue */
+  --blue-default: #58a6ff;
+  --blue-hover: #4a96e6;
+
+  /* Danger */
+  --danger-bg: #da3633;
+  --danger-hover: #b62324;
+
+  /* Code */
+  --code-bg: #161b22;
+  --code-border: #30363d;
+  --code-header-bg: #161b22;
+  --code-body-bg: #0d1117;
+
+  /* Prose */
+  --prose-heading: #e6edf3;
+  --prose-link: #58a6ff;
+  --prose-border: #30363d;
+  --prose-table-bg: #161b22;
+  --prose-blockquote-text: #8b949e;
+  --prose-marker: #8b949e;
+
+  /* Highlight.js - Dark */
+  --hljs-color: #e6edf3;
+  --hljs-keyword: #ff7b72;
+  --hljs-title: #d2a8ff;
+  --hljs-attr: #79c0ff;
+  --hljs-string: #a5d6ff;
+  --hljs-built: #ffa657;
+  --hljs-comment: #8b949e;
+  --hljs-name: #7ee787;
+  --hljs-subst: #e6edf3;
+  --hljs-section: #79c0ff;
+  --hljs-bullet: #ffa657;
+  --hljs-emphasis: #e6edf3;
+  --hljs-strong: #e6edf3;
+  --hljs-addition-bg: rgba(63, 185, 80, 0.15);
+  --hljs-deletion-bg: rgba(255, 123, 114, 0.15);
+}
+
+/* Theme transition */
+html,
+html::before,
+html::after,
+html *,
+html *::before,
+html *::after {
+  transition: background-color 0.3s ease,
+              border-color 0.3s ease,
+              color 0.3s ease,
+              fill 0.3s ease,
+              stroke 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Exclude transitions from elements that need instant changes */
+html.no-transition,
+html.no-transition *,
+html.no-transition *::before,
+html.no-transition *::after {
+  transition: none !important;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+/* ============================================
+   GitHub Markdown Style Overrides
+   ============================================ */
+
+/* Code blocks */
+.prose pre {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 6px;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.prose pre code {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  font-size: 100%;
+  line-height: inherit;
+}
+
+/* Inline code */
+.prose code {
+  background: rgba(175, 184, 193, 0.2);
+  border-radius: 6px;
+  padding: 0.2em 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: inherit;
+}
+
+/* Tables */
+.prose table {
+  border-spacing: 0;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.prose thead tr {
+  border-top: 1px solid var(--prose-border);
+  border-bottom: 1px solid var(--prose-border);
+  background: var(--prose-table-bg);
+}
+
+.prose th,
+.prose td {
+  border: 1px solid var(--prose-border);
+  padding: 6px 13px;
+  text-align: left;
+}
+
+.prose th {
+  font-weight: 600;
+}
+
+.prose tr:nth-child(2n) {
+  background: var(--prose-table-bg);
+}
+
+/* Blockquotes */
+.prose blockquote {
+  border-left: 4px solid var(--prose-border);
+  padding-left: 16px;
+  margin: 0 0 16px 0;
+  color: var(--prose-blockquote-text);
+  font-style: normal;
+}
+
+.prose blockquote p {
+  margin-bottom: 0;
+}
+
+/* Lists */
+.prose ul {
+  padding-left: 2em;
+  list-style-type: disc;
+}
+
+.prose ol {
+  padding-left: 2em;
+  list-style-type: decimal;
+}
+
+.prose li {
+  margin: 0.25em 0;
+}
+
+.prose li::marker {
+  color: var(--prose-marker);
+}
+
+.prose ul ul {
+  list-style-type: circle;
+}
+
+.prose ul ul ul {
+  list-style-type: square;
+}
+
+/* Headings */
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--prose-heading);
+}
+
+.prose h1 {
+  font-size: 1.5em;
+  border-bottom: 1px solid var(--prose-border);
+  padding-bottom: 0.3em;
+}
+
+.prose h2 {
+  font-size: 1.25em;
+  border-bottom: 1px solid var(--prose-border);
+  padding-bottom: 0.3em;
+}
+
+.prose h3 {
+  font-size: 1.125em;
+}
+
+.prose h4 {
+  font-size: 1em;
+}
+
+/* Links */
+.prose a {
+  color: var(--prose-link);
+  text-decoration: none;
+}
+
+.prose a:hover {
+  text-decoration: underline;
+}
+
+/* Horizontal rule */
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--prose-border);
+  margin: 24px 0;
+}
+
+/* Paragraphs */
+.prose p {
+  margin-bottom: 16px;
+  line-height: 1.75;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================================
+   Highlight.js Theme (switches with CSS vars)
+   ============================================ */
+
+.hljs {
+  color: var(--hljs-color);
+  background: transparent;
+}
+
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  color: var(--hljs-keyword);
+}
+
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  color: var(--hljs-title);
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  color: var(--hljs-attr);
+}
+
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+  color: var(--hljs-string);
+}
+
+.hljs-built_in,
+.hljs-symbol {
+  color: var(--hljs-built);
+}
+
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+  color: var(--hljs-comment);
+}
+
+.hljs-name,
+.hljs-quote,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+  color: var(--hljs-name);
+}
+
+.hljs-subst {
+  color: var(--hljs-subst);
+}
+
+.hljs-section {
+  color: var(--hljs-section);
+  font-weight: bold;
+}
+
+.hljs-bullet {
+  color: var(--hljs-bullet);
+}
+
+.hljs-emphasis {
+  color: var(--hljs-emphasis);
+  font-style: italic;
+}
+
+.hljs-strong {
+  color: var(--hljs-strong);
+  font-weight: bold;
+}
+
+.hljs-addition {
+  color: var(--hljs-name);
+  background-color: var(--hljs-addition-bg);
+}
+
+.hljs-deletion {
+  color: var(--hljs-keyword);
+  background-color: var(--hljs-deletion-bg);
+}
+
+/* ============================================
+   Code Block Component Styles
+   ============================================ */
+
+.code-block-wrapper {
+  position: relative;
+  margin: 16px 0;
+  border: 1px solid var(--code-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--code-header-bg);
+  border-bottom: 1px solid var(--code-border);
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.code-block-lang {
+  font-weight: 600;
+  text-transform: lowercase;
+}
+
+.code-block-copy {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid var(--code-border);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.code-block-copy:hover {
+  background: var(--bg-card);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+.code-block-copy.copied {
+  color: var(--green-text);
+  border-color: var(--green-text);
+}
+
+.code-block-body {
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--code-body-bg);
+}
+
+.code-block-body pre {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+/* ============================================
+   User Message Bubble Styles
+   ============================================ */
+
+.user-message-bubble {
+  background: var(--bg-user-bubble);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  border-radius: 16px;
+  border-bottom-right-radius: 4px;
+}
+
+/* ============================================
+   AI Message Stream Styles
+   ============================================ */
+
+.ai-message-content {
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+
+.ai-message-content .prose {
+  max-width: none;
+}
+
+.ai-message-content .prose > *:first-child {
+  margin-top: 0;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.streaming-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* ============================================
+   Thinking Block Styles
+   ============================================ */
+
+.thinking-block-wrapper {
+  margin-bottom: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  background: var(--bg-tertiary);
+}
+
+.thinking-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-default);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+.thinking-block-header:hover {
+  background: var(--bg-hover);
+}
+
+.thinking-copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.thinking-copy-btn:hover {
+  background: var(--bg-card);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+.thinking-copy-btn.copied {
+  color: var(--green-text);
+  border-color: var(--green-text);
+}
+
+.thinking-block-content {
+  padding: 16px;
+  max-height: 500px;
+  overflow-y: auto;
+  animation: thinking-expand 0.2s ease-out;
+}
+
+.thinking-block-content .prose {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.thinking-block-content .prose p {
+  margin-bottom: 12px;
+}
+
+.thinking-block-content .prose p:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes thinking-expand {
+  from {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
